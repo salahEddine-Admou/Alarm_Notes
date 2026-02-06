@@ -1,0 +1,152 @@
+/* birthday-add.wxss */
+.page {
+  padding: 48rpx 32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.form {
+  background: var(--bg-card);
+  border-radius: 24rpx;
+  padding: 36rpx;
+  border: 1rpx solid var(--border);
+}
+
+.field {
+  margin-bottom: 36rpx;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-dim);
+  margin-bottom: 14rpx;
+}
+
+.input {
+  background: rgba(0,0,0,0.15);
+  border-radius: 16rpx;
+  padding: 28rpx;
+  font-size: 30rpx;
+  color: var(--text);
+}
+
+.calendar {
+  background: rgba(0,0,0,0.15);
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.cal-nav {
+  width: 64rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  font-size: 40rpx;
+  color: var(--text-dim);
+}
+
+.cal-nav:active {
+  color: var(--accent);
+}
+
+.cal-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.calendar-weekdays {
+  display: flex;
+  margin-bottom: 12rpx;
+}
+
+.weekday {
+  flex: 1;
+  font-size: 22rpx;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cal-day {
+  width: calc(100% / 7);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: var(--text-dim);
+}
+
+.cal-day.empty {
+  visibility: hidden;
+}
+
+.cal-day:not(.empty):active {
+  color: var(--accent);
+}
+
+.cal-day.selected {
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.cal-day.selected text {
+  color: var(--accent);
+}
+
+.picker-fallback {
+  margin-top: 16rpx;
+}
+
+.picker-link {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.picker-link:active {
+  color: var(--accent);
+}
+
+.actions {
+  margin-top: 56rpx;
+}
+
+.btn {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  margin-bottom: 20rpx;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #ff8c42 0%, #e67e3d 100%);
+  color: #fff;
+  border: none;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1rpx solid var(--border);
+}

@@ -1,0 +1,175 @@
+<view class="page">
+  <!-- Header with greeting -->
+  <view class="header">
+    <view class="header-top">
+      <view>
+        <text class="greeting">{{greeting}}</text>
+        <text class="current-time">{{currentTime}}</text>
+      </view>
+      <view class="widget-hint" bindtap="addToWidget">
+        <text class="widget-icon">★</text>
+        <text>Add as widget</text>
+      </view>
+    </view>
+    <view class="next-alarm" wx:if="{{nextAlarm}}">
+      <text class="next-label">Next alarm</text>
+      <text class="next-value">{{nextAlarm.hour}}:{{nextAlarm.minute < 10 ? '0' + nextAlarm.minute : nextAlarm.minute}} {{nextAlarm.label ? '· ' + nextAlarm.label : ''}}</text>
+    </view>
+  </view>
+
+  <!-- Tabs -->
+  <view class="tabs-wrap">
+    <view class="tabs">
+      <view class="tab {{activeTab === 'alarms' ? 'active' : ''}}" data-tab="alarms" bindtap="switchTab">
+        <text class="tab-icon">⏰</text>
+        <text>Alarms</text>
+        <text class="badge" wx:if="{{alarms.length > 0}}">{{alarms.length}}</text>
+      </view>
+      <view class="tab {{activeTab === 'timer' ? 'active' : ''}}" data-tab="timer" bindtap="switchTab">
+        <text class="tab-icon">⏱</text>
+        <text>Timer</text>
+      </view>
+      <view class="tab {{activeTab === 'notes' ? 'active' : ''}}" data-tab="notes" bindtap="switchTab">
+        <text class="tab-icon">📝</text>
+        <text>Notes</text>
+        <text class="badge" wx:if="{{notes.length > 0}}">{{notes.length}}</text>
+      </view>
+      <view class="tab {{activeTab === 'birthdays' ? 'active' : ''}}" data-tab="birthdays" bindtap="switchTab">
+        <text class="tab-icon">🎂</text>
+        <text>Birthdays</text>
+        <text class="badge" wx:if="{{birthdays.length > 0}}">{{birthdays.length}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Alarms content -->
+  <scroll-view wx:if="{{activeTab === 'alarms'}}" class="content" scroll-y>
+    <view class="add-btn" bindtap="goAddAlarm">
+      <text class="add-icon">+</text>
+      <text>Add Alarm</text>
+    </view>
+    <view wx:if="{{alarms.length === 0}}" class="empty">
+      <view class="empty-illus">⏰</view>
+      <text class="empty-title">No alarms yet</text>
+      <text class="empty-hint">Create your first alarm to get started</text>
+    </view>
+    <view wx:else class="list">
+      <view class="widget-card alarm-card {{item.enabled ? '' : 'disabled'}}" wx:for="{{alarms}}" wx:key="id">
+        <view class="alarm-main" bindtap="editAlarm" data-id="{{item.id}}">
+          <view class="alarm-dot"></view>
+          <view class="alarm-info">
+            <text class="alarm-time">{{item.hour}}:{{item.minute < 10 ? '0' + item.minute : item.minute}}</text>
+            <text class="alarm-label" wx:if="{{item.label}}">{{item.label}}</text>
+            <text class="alarm-meta">{{item.repeatText}} · {{item.enabled ? item.countdown : 'Off'}}</text>
+          </view>
+          <switch checked="{{item.enabled}}" bindchange="toggleAlarm" data-id="{{item.id}}" class="alarm-switch" color="#ff8c42" />
+        </view>
+        <view class="alarm-actions">
+          <text class="action-btn" catchtap="editAlarm" data-id="{{item.id}}">Edit</text>
+          <text class="action-btn delete" catchtap="deleteAlarm" data-id="{{item.id}}">Delete</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- Timer / Chronometer content -->
+  <scroll-view wx:if="{{activeTab === 'timer'}}" class="content" scroll-y>
+    <view class="timer-mode-switch">
+      <view class="mode-btn {{timerMode === 'timer' ? 'active' : ''}}" data-mode="timer" bindtap="switchTimerMode">Timer</view>
+      <view class="mode-btn {{timerMode === 'chrono' ? 'active' : ''}}" data-mode="chrono" bindtap="switchTimerMode">Chronometer</view>
+    </view>
+    <view class="timer-box" wx:if="{{timerMode === 'timer'}}">
+      <text class="timer-display">{{timerDisplay}}</text>
+      <view class="timer-presets">
+        <view class="preset" data-mins="1" bindtap="setTimerPreset">1m</view>
+        <view class="preset" data-mins="5" bindtap="setTimerPreset">5m</view>
+        <view class="preset" data-mins="10" bindtap="setTimerPreset">10m</view>
+        <view class="preset" data-mins="15" bindtap="setTimerPreset">15m</view>
+        <view class="preset" data-mins="30" bindtap="setTimerPreset">30m</view>
+      </view>
+      <view class="timer-actions">
+        <view wx:if="{{!timerRunning}}" class="timer-btn start" bindtap="timerStart">Start</view>
+        <view wx:else class="timer-btn pause" bindtap="timerPause">Pause</view>
+        <view class="timer-btn reset" bindtap="timerReset">Reset</view>
+      </view>
+    </view>
+    <view class="timer-box chrono-box" wx:if="{{timerMode === 'chrono'}}">
+      <text class="timer-display">{{chronoDisplay}}</text>
+      <view class="timer-actions">
+        <view wx:if="{{!chronoRunning}}" class="timer-btn start" bindtap="chronoStart">Start</view>
+        <view wx:else class="timer-btn pause" bindtap="chronoStop">Stop</view>
+        <view wx:if="{{chronoRunning}}" class="timer-btn lap" bindtap="chronoLap">Lap</view>
+        <view class="timer-btn reset" bindtap="chronoReset">Reset</view>
+      </view>
+      <view class="chrono-laps" wx:if="{{chronoLaps.length > 0}}">
+        <view class="chrono-laps-title">Order</view>
+        <view class="lap-row" wx:for="{{chronoLaps}}" wx:key="place">
+          <text class="lap-place">{{item.placeLabel}}</text>
+          <text class="lap-time">{{item.display}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- Notes content -->
+  <scroll-view wx:if="{{activeTab === 'notes'}}" class="content" scroll-y>
+    <view class="search-wrap">
+      <input class="search-input" placeholder="Search notes..." value="{{searchQuery}}" bindinput="onSearchInput" />
+    </view>
+    <view class="add-btn" bindtap="goAddNote">
+      <text class="add-icon">+</text>
+      <text>Add Note</text>
+    </view>
+    <view wx:if="{{filteredNotes.length === 0}}" class="empty">
+      <view class="empty-illus">📝</view>
+      <text class="empty-title">{{searchQuery ? 'No matches' : 'No notes yet'}}</text>
+      <text class="empty-hint">{{searchQuery ? 'Try a different search' : 'Tap + to add your first note'}}</text>
+    </view>
+    <view wx:else class="list">
+      <view class="widget-card note-card {{item.pinned ? 'pinned' : ''}}" wx:for="{{filteredNotes}}" wx:key="id" bindtap="editNote" data-id="{{item.id}}">
+        <view class="note-accent" style="background: {{item.color || 'var(--accent)'}}"></view>
+        <view class="note-header">
+          <view class="note-pin" catchtap="togglePinNote" data-id="{{item.id}}">
+            <text>{{item.pinned ? '📌' : '📍'}}</text>
+          </view>
+        </view>
+        <text class="note-content">{{item.content}}</text>
+        <text class="note-date">{{item.updatedAt}}</text>
+        <view class="note-actions">
+          <text class="action-btn delete" catchtap="deleteNote" data-id="{{item.id}}">Delete</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- Birthdays content -->
+  <scroll-view wx:if="{{activeTab === 'birthdays'}}" class="content" scroll-y>
+    <view class="add-btn" bindtap="goAddBirthday">
+      <text class="add-icon">+</text>
+      <text>Add Birthday</text>
+    </view>
+    <view wx:if="{{birthdays.length === 0}}" class="empty">
+      <view class="empty-illus">🎂</view>
+      <text class="empty-title">No birthdays yet</text>
+      <text class="empty-hint">Add friends & family birthdays</text>
+    </view>
+    <view wx:else class="list">
+      <view class="widget-card birthday-card" wx:for="{{birthdays}}" wx:key="id" bindtap="editBirthday" data-id="{{item.id}}">
+        <view class="birthday-main">
+          <text class="birthday-name">{{item.name}}</text>
+          <text class="birthday-date">{{item.month}}/{{item.day}}</text>
+          <text class="birthday-days">{{item.daysLeft === 0 ? 'Today!' : (item.daysLeft === 1 ? 'Tomorrow' : 'in ' + item.daysLeft + ' days')}}</text>
+        </view>
+        <view class="birthday-actions">
+          <text class="action-btn" catchtap="editBirthday" data-id="{{item.id}}">Edit</text>
+          <text class="action-btn delete" catchtap="deleteBirthday" data-id="{{item.id}}">Delete</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- FAB -->
+  <view class="fab" wx:if="{{activeTab !== 'timer'}}" bindtap="onFabTap">
+    <text>+</text>
+  </view>
+</view>

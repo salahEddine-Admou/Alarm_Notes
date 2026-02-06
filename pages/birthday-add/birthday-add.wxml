@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="form">
+    <view class="field">
+      <text class="label">Name</text>
+      <input class="input" placeholder="Person's name" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    <view class="field">
+      <text class="label">Birthday — {{monthNames[month - 1]}} {{day}}</text>
+      <view class="calendar">
+        <view class="calendar-header">
+          <text class="cal-nav" bindtap="prevMonth">‹</text>
+          <text class="cal-title">{{monthNames[calendarMonth - 1]}} {{calendarYear}}</text>
+          <text class="cal-nav" bindtap="nextMonth">›</text>
+        </view>
+        <view class="calendar-weekdays">
+          <text class="weekday">Sun</text>
+          <text class="weekday">Mon</text>
+          <text class="weekday">Tue</text>
+          <text class="weekday">Wed</text>
+          <text class="weekday">Thu</text>
+          <text class="weekday">Fri</text>
+          <text class="weekday">Sat</text>
+        </view>
+        <view class="calendar-grid">
+          <view class="cal-day {{item.empty ? 'empty' : ''}} {{item.selected ? 'selected' : ''}}" wx:for="{{calendarDays}}" wx:key="index" data-day="{{item.day}}" bindtap="selectDay">
+            <text wx:if="{{!item.empty}}">{{item.day}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="picker-fallback">
+        <picker mode="date" value="{{year}}-{{month < 10 ? '0' + month : month}}-{{day < 10 ? '0' + day : day}}" start="1900-01-01" end="2099-12-31" bindchange="onDateChange" class="picker">
+          <text class="picker-link">Or use date picker</text>
+        </picker>
+      </view>
+    </view>
+  </view>
+  <view class="actions">
+    <button class="btn primary" bindtap="save">{{isEdit ? 'Save' : 'Add Birthday'}}</button>
+    <button class="btn secondary" bindtap="cancel">Cancel</button>
+  </view>
+</view>

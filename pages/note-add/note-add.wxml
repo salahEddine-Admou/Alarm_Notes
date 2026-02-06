@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="form">
+    <view class="field">
+      <text class="label">Note</text>
+      <textarea class="textarea" placeholder="Write your note here..." value="{{content}}" bindinput="onContentInput" maxlength="500" />
+      <view class="footer-row">
+        <text class="char-count">{{charCount}}/500</text>
+        <view class="pin-row" bindtap="togglePin">
+          <text class="pin-icon">{{pinned ? '📌' : '📍'}}</text>
+          <text class="pin-label">{{pinned ? 'Pinned' : 'Pin'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="field">
+      <text class="label">Color</text>
+      <view class="color-row">
+        <view class="color-dot {{color === item ? 'active' : ''}}" wx:for="{{colors}}" wx:key="*this" style="background: {{item}}" data-color="{{item}}" bindtap="selectColor"></view>
+      </view>
+    </view>
+  </view>
+  <view class="actions">
+    <button class="btn primary" bindtap="save">{{isEdit ? 'Save' : 'Add Note'}}</button>
+    <button class="btn secondary" bindtap="cancel">Cancel</button>
+  </view>
+</view>

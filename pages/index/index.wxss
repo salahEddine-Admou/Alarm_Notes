@@ -1,0 +1,515 @@
+/* index.wxss */
+.page {
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.header {
+  padding: 40rpx 32rpx 28rpx;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.greeting {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.current-time {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -1rpx;
+  margin-top: 4rpx;
+}
+
+.widget-hint {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  background: var(--accent-dim);
+  border-radius: 32rpx;
+  font-size: 22rpx;
+  color: var(--accent);
+}
+
+.widget-icon {
+  margin-right: 6rpx;
+}
+
+.next-alarm {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12rpx;
+}
+
+.next-label {
+  display: block;
+  font-size: 22rpx;
+  color: var(--text-muted);
+  margin-bottom: 4rpx;
+}
+
+.next-value {
+  font-size: 28rpx;
+  color: var(--text-dim);
+}
+
+/* Tabs */
+.tabs-wrap {
+  padding: 0 24rpx 20rpx;
+}
+
+.tabs {
+  display: flex;
+  background: rgba(255,255,255,0.04);
+  border-radius: 20rpx;
+  padding: 6rpx;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 8rpx;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+  color: var(--text-dim);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.tab.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tab-icon {
+  margin-right: 8rpx;
+}
+
+.badge {
+  position: absolute;
+  top: 10rpx;
+  right: 20rpx;
+  min-width: 28rpx;
+  height: 28rpx;
+  line-height: 28rpx;
+  padding: 0 8rpx;
+  font-size: 20rpx;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 14rpx;
+  text-align: center;
+}
+
+/* Timer / Chronometer */
+.timer-mode-switch {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 20rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--text-dim);
+  background: rgba(255,255,255,0.04);
+  border-radius: 16rpx;
+}
+
+.mode-btn.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.timer-box {
+  background: var(--bg-card);
+  border-radius: 24rpx;
+  padding: 48rpx;
+  border: 1rpx solid var(--border);
+}
+
+.timer-display {
+  display: block;
+  font-size: 80rpx;
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+  letter-spacing: 4rpx;
+  margin-bottom: 32rpx;
+}
+
+.timer-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+
+.preset {
+  padding: 16rpx 28rpx;
+  background: rgba(0,0,0,0.2);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--text-dim);
+}
+
+.preset:active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.timer-actions {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.timer-btn {
+  padding: 24rpx 48rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.timer-btn.start {
+  background: var(--accent);
+  color: #fff;
+}
+
+.timer-btn.pause {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.timer-btn.reset {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-dim);
+}
+
+.timer-btn.lap {
+  background: rgba(78,205,196,0.25);
+  color: #4ecdc4;
+}
+
+.chrono-laps {
+  margin-top: 32rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid var(--border);
+}
+
+.chrono-laps-title {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-bottom: 16rpx;
+}
+
+.lap-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid rgba(255,255,255,0.04);
+}
+
+.lap-place {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.lap-time {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Birthday card */
+.birthday-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.birthday-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.birthday-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.birthday-date {
+  font-size: 28rpx;
+  color: var(--text-dim);
+  margin-top: 4rpx;
+}
+
+.birthday-days {
+  font-size: 26rpx;
+  color: var(--accent);
+  margin-top: 8rpx;
+}
+
+.birthday-actions {
+  display: flex;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--border);
+}
+
+/* Content */
+.content {
+  height: calc(100vh - 380rpx);
+  padding: 0 24rpx;
+}
+
+.search-wrap {
+  margin-bottom: 20rpx;
+}
+
+.search-input {
+  width: 100%;
+  height: 72rpx;
+  padding: 0 24rpx;
+  background: rgba(255,255,255,0.06);
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx;
+  background: var(--accent-dim);
+  border: 2rpx dashed rgba(255,140,66,0.4);
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+  color: var(--accent);
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.add-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+  font-weight: 700;
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-illus {
+  width: 160rpx;
+  height: 160rpx;
+  line-height: 160rpx;
+  font-size: 80rpx;
+  margin: 0 auto 24rpx;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+
+.empty-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.empty-hint {
+  display: block;
+  font-size: 26rpx;
+  color: var(--text-muted);
+  margin-top: 12rpx;
+}
+
+/* List */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+/* Alarm card */
+.alarm-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.alarm-card.disabled .alarm-time,
+.alarm-card.disabled .alarm-label {
+  opacity: 0.5;
+}
+
+.alarm-main {
+  display: flex;
+  align-items: center;
+}
+
+.alarm-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.alarm-card.disabled .alarm-dot {
+  background: var(--text-muted);
+}
+
+.alarm-info {
+  flex: 1;
+}
+
+.alarm-time {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -1rpx;
+}
+
+.alarm-label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-dim);
+  margin-top: 4rpx;
+}
+
+.alarm-meta {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-top: 6rpx;
+}
+
+.alarm-switch {
+  transform: scale(0.9);
+}
+
+.alarm-actions {
+  display: flex;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--border);
+}
+
+.action-btn {
+  font-size: 26rpx;
+  color: var(--accent);
+  margin-right: 28rpx;
+}
+
+.action-btn.delete {
+  color: var(--text-muted);
+}
+
+/* Note card */
+.note-card {
+  position: relative;
+  padding-left: 8rpx;
+}
+
+.note-card.pinned {
+  border-left: 4rpx solid var(--accent);
+}
+
+.note-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+  border-radius: 6rpx 0 0 6rpx;
+}
+
+.note-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8rpx;
+}
+
+.note-pin {
+  padding: 4rpx;
+}
+
+.note-content {
+  display: block;
+  font-size: 30rpx;
+  color: var(--text);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 120rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-date {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-top: 12rpx;
+}
+
+.note-actions {
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid var(--border);
+}
+
+/* FAB */
+.fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 80rpx;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff8c42 0%, #e67e3d 100%);
+  box-shadow: 0 8rpx 32rpx rgba(255,140,66,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.fab text {
+  font-size: 48rpx;
+  color: #fff;
+  font-weight: 300;
+  line-height: 1;
+}

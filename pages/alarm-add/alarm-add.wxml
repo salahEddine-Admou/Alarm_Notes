@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="form">
+    <view class="field time-field">
+      <text class="label">Time</text>
+      <picker mode="time" value="{{hour < 10 ? '0' + hour : hour}}:{{minute < 10 ? '0' + minute : minute}}" bindchange="onTimeChange" class="picker">
+        <view class="picker-value">{{hour}}:{{minute < 10 ? '0' + minute : minute}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="label">Date (optional)</text>
+      <view class="date-row">
+        <picker mode="date" value="{{alarmDate || year + '-01-01'}}" start="{{year + '-01-01'}}" bindchange="onDateChange" class="picker date-picker">
+          <view class="picker-value">{{alarmDate ? alarmDate : 'Pick a day'}}</view>
+        </picker>
+        <text class="clear-date" wx:if="{{alarmDate}}" catchtap="clearDate">Clear</text>
+      </view>
+      <text class="hint">Set for one-time alarm. Leave clear + Repeat for recurring.</text>
+    </view>
+    <view class="field">
+      <text class="label">Label (optional)</text>
+      <input class="input" placeholder="Wake up, Medication, etc." value="{{label}}" bindinput="onLabelInput" />
+    </view>
+    <view class="field" wx:if="{{!alarmDate}}">
+      <text class="label">Repeat days</text>
+      <view class="day-row">
+        <view class="day-chip {{repeatDays.indexOf(item) >= 0 ? 'active' : ''}}" wx:for="{{[0,1,2,3,4,5,6]}}" wx:key="*this" data-day="{{item}}" bindtap="toggleDay">
+          {{dayLabels[item]}}
+        </view>
+      </view>
+      <text class="hint">Tap days to repeat. Empty = once today.</text>
+    </view>
+    <view class="field row">
+      <text class="label">Enabled</text>
+      <switch checked="{{enabled}}" bindchange="onEnabledChange" color="#ff8c42" />
+    </view>
+  </view>
+  <view class="actions">
+    <button class="btn primary" bindtap="save">{{isEdit ? 'Save' : 'Add Alarm'}}</button>
+    <button class="btn secondary" bindtap="cancel">Cancel</button>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "desc": "Sitemap for Alarm & Notes miniapp",
+  "rules": [{
+    "action": "allow",
+    "page": "*"
+  }]
+}
